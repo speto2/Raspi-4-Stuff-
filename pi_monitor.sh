@@ -112,6 +112,7 @@ while true; do
     THROTTLE_VAL=$((THROTTLED_RAW)) 2>/dev/null || THROTTLE_VAL=0
     if (( THROTTLE_VAL != 0 || TEMP_INT >= 80 )); then
         echo "[$TIMESTAMP] ALERT: Temp=${TEMP_C}°C, CPU=${CPU_USAGE}%, Throttle=${THROTTLED_RAW}, RAM_Avail=${MEM_AVAIL}MB" >> "$LOG_FILE"
+	echo "Event Occured at [$TIMESTAMP] and has been logged to monitor.log at /home/ty/rasstuff/monitor.log"
     fi
 
     #Dashboard render
